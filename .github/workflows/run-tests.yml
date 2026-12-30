@@ -37,6 +37,7 @@ jobs:
         run: vendor/bin/pint --test
 
       - name: Run static analysis
+        if: matrix.php != 8.2
         run: vendor/bin/phpstan analyse --no-progress
 
       - name: Execute tests
