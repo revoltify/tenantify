@@ -9,12 +9,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Scope;
 use Revoltify\Tenantify\Models\Contracts\TenantInterface;
 
+/**
+ * @implements Scope<Model>
+ */
 final class TenantScope implements Scope
 {
     public static string $tenantIdColumn = 'tenant_id';
 
     /**
-     * @param  Builder<Model>  $builder
+     * @param  Builder<covariant Model>  $builder
      */
     public function apply(Builder $builder, Model $model): void
     {
