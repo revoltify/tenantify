@@ -41,7 +41,7 @@ final class TenantifyServiceProvider extends ServiceProvider
         $this->bootQueueManager();
 
         if ($this->app->runningInConsole()) {
-            $this->bootConsole();
+            $this->registerConsoleResources();
         } else {
             $this->bootTenantify();
         }
@@ -168,10 +168,7 @@ final class TenantifyServiceProvider extends ServiceProvider
         });
     }
 
-    /**
-     * Boot Console
-     */
-    private function bootConsole(): void
+    private function registerConsoleResources(): void
     {
         $this->commands([
             Install::class,
